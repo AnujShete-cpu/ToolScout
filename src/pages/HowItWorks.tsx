@@ -28,7 +28,7 @@ export default function HowItWorks() {
               <span className="ticker-item"><span className="ticker-sep"></span>Intent Matching</span>
               <span className="ticker-item"><span className="ticker-sep"></span>AI Discovery</span>
               <span className="ticker-item"><span className="ticker-sep"></span>Verified Tools</span>
-              <span className="ticker-item"><span className="ticker-sep"></span>User Reviews</span>
+              <span className="ticker-item"><span className="ticker-sep"></span>Bookmarks</span>
             </React.Fragment>
           ))}
         </div>
@@ -52,7 +52,7 @@ export default function HowItWorks() {
             <div className="how-step-num">02</div>
             <div className="how-step-icon">🎯</div>
             <div className="how-step-title">Get Matched</div>
-            <div className="how-step-desc">Instantly see the exact tools that solve your specific problem, ranked by user reviews and real-world utility.</div>
+            <div className="how-step-desc">Instantly see the exact tools that solve your specific problem, ranked by how well they fit your task.</div>
           </div>
           <div className="how-step">
             <div className="how-step-num">03</div>

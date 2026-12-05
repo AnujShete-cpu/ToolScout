@@ -24,16 +24,6 @@ export interface Tool {
   url: string;
 }
 
-export interface Review {
-  id?: number;
-  toolId?: number;
-  name: string;
-  role?: string;
-  text: string;
-  rating: number;
-  date: string;
-}
-
 export interface GitHubRepo {
   id: string;
   name: string;
