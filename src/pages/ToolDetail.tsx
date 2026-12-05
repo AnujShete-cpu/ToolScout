@@ -2,9 +2,8 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { getToolById, getAllTools } from '../lib/toolStore';
 import { Tool, Review } from '../types';
-import { Heart, Code, ExternalLink, Monitor, Smartphone, Tablet, Maximize2, RefreshCw, Sparkles, Share2, Layers } from 'lucide-react';
+import { Heart, Sparkles, Layers } from 'lucide-react';
 import { cn } from '../lib/utils';
-import EmbedWidgetModal from '../components/EmbedWidgetModal';
 import { ToolCard } from '../components/ToolCard';
 
 export default function ToolDetail() {
@@ -17,12 +16,7 @@ export default function ToolDetail() {
   const [reviewText, setReviewText] = useState('');
   const [reviewRating, setReviewRating] = useState(5);
   
-  // Interactive Live Embed Viewport State
-  const [activeTab, setActiveTab] = useState<'overview' | 'live-embed' | 'alternatives'>('overview');
-  const [viewportMode, setViewportMode] = useState<'desktop' | 'tablet' | 'mobile'>('desktop');
-  const [iframeKey, setIframeKey] = useState(0);
-  const [isEmbedModalOpen, setIsEmbedModalOpen] = useState(false);
-  const [iframeBlockedNotice, setIframeBlockedNotice] = useState(false);
+  const [activeTab, setActiveTab] = useState<'overview' | 'alternatives'>('overview');
 
   const revealRefs = useRef<HTMLElement[]>([]);
 
@@ -116,12 +110,6 @@ export default function ToolDetail() {
             >
               <Layers size={14} /> Compare Tool
             </button>
-            <button
-              onClick={() => setIsEmbedModalOpen(true)}
-              className="bg-black3 hover:bg-black4 border border-border text-accent text-xs font-syne uppercase font-bold px-3 py-2 rounded-xl transition-all flex items-center gap-1.5"
-            >
-              <Code size={14} /> &lt;/&gt; Embed Widget
-            </button>
           </div>
         </div>
 
@@ -168,12 +156,6 @@ export default function ToolDetail() {
             Visit Website ↗
           </a>
           <button
-            onClick={() => setActiveTab('live-embed')}
-            className="bg-black3 hover:bg-black4 border border-border text-white font-syne text-xs uppercase font-bold px-6 py-4 rounded-none transition-all flex items-center gap-2"
-          >
-            <Monitor size={16} /> Live Web Preview
-          </button>
-          <button
             className={cn("bookmark-btn !w-[54px] !h-[54px] !text-xl", isBookmarked && "saved")}
             onClick={toggleBookmark}
             title={isBookmarked ? "Remove Bookmark" : "Save Bookmark"}
@@ -195,16 +177,6 @@ export default function ToolDetail() {
             }`}
           >
             Overview & Reviews
-          </button>
-          <button
-            onClick={() => setActiveTab('live-embed')}
-            className={`py-4 text-xs font-syne font-bold uppercase tracking-wider border-b-2 transition-all cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'live-embed'
-                ? 'border-accent text-accent'
-                : 'border-transparent text-white3 hover:text-white'
-            }`}
-          >
-            <Monitor size={14} /> Live Interactive Preview
           </button>
           <button
             onClick={() => setActiveTab('alternatives')}
@@ -287,112 +259,6 @@ export default function ToolDetail() {
         </section>
       )}
 
-      {/* Tab 2: Live Web Preview & Sandbox */}
-      {activeTab === 'live-embed' && (
-        <section className="section !py-10 max-w-7xl mx-auto px-4">
-          <div className="bg-black2 border border-border2 rounded-2xl overflow-hidden shadow-2xl">
-            {/* Viewport Control Bar */}
-            <div className="bg-black3 px-6 py-4 border-b border-border flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <div className="font-syne text-xs font-bold uppercase text-white tracking-wider flex items-center gap-2">
-                  <Monitor size={15} className="text-accent" /> Live Web Sandbox
-                </div>
-                <span className="text-white3 text-xs hidden sm:inline">|</span>
-                <span className="text-white3 text-xs font-mono hidden sm:inline">{tool.url}</span>
-              </div>
-
-              {/* Viewport Mode Selectors */}
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={() => setViewportMode('desktop')}
-                  className={`p-2 rounded-lg text-xs font-syne uppercase font-bold flex items-center gap-1.5 transition-all ${
-                    viewportMode === 'desktop'
-                      ? 'bg-accent text-black'
-                      : 'bg-black2 text-white3 hover:text-white'
-                  }`}
-                  title="Desktop View (100%)"
-                >
-                  <Monitor size={14} /> Desktop
-                </button>
-                <button
-                  onClick={() => setViewportMode('tablet')}
-                  className={`p-2 rounded-lg text-xs font-syne uppercase font-bold flex items-center gap-1.5 transition-all ${
-                    viewportMode === 'tablet'
-                      ? 'bg-accent text-black'
-                      : 'bg-black2 text-white3 hover:text-white'
-                  }`}
-                  title="Tablet View (768px)"
-                >
-                  <Tablet size={14} /> Tablet
-                </button>
-                <button
-                  onClick={() => setViewportMode('mobile')}
-                  className={`p-2 rounded-lg text-xs font-syne uppercase font-bold flex items-center gap-1.5 transition-all ${
-                    viewportMode === 'mobile'
-                      ? 'bg-accent text-black'
-                      : 'bg-black2 text-white3 hover:text-white'
-                  }`}
-                  title="Mobile View (375px)"
-                >
-                  <Smartphone size={14} /> Mobile
-                </button>
-
-                <button
-                  onClick={() => setIframeKey(prev => prev + 1)}
-                  className="p-2 bg-black2 text-white3 hover:text-white rounded-lg transition-colors"
-                  title="Reload frame"
-                >
-                  <RefreshCw size={14} />
-                </button>
-                <a
-                  href={tool.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 bg-black2 text-accent hover:underline rounded-lg transition-colors flex items-center gap-1 text-xs font-syne uppercase font-bold"
-                >
-                  <ExternalLink size={14} /> Open
-                </a>
-              </div>
-            </div>
-
-            {/* Sandbox Notice Banner */}
-            <div className="bg-black/50 px-6 py-2 border-b border-border/50 text-[11px] text-white3 flex items-center justify-between">
-              <span>
-                💡 Note: Interactive embed lets you test responsiveness directly. If a website restricts iframe framing (CSP header), click "Visit Website ↗" above.
-              </span>
-              <button
-                onClick={() => setIsEmbedModalOpen(true)}
-                className="text-accent hover:underline uppercase font-syne font-bold"
-              >
-                &lt;/&gt; Embed on your site
-              </button>
-            </div>
-
-            {/* Viewport Frame Container */}
-            <div className="bg-black4/60 p-4 md:p-8 flex justify-center items-center min-h-[680px]">
-              <div
-                className={`transition-all duration-300 shadow-2xl rounded-xl overflow-hidden border border-border2 bg-white ${
-                  viewportMode === 'desktop'
-                    ? 'w-full h-[650px]'
-                    : viewportMode === 'tablet'
-                    ? 'w-[768px] h-[650px]'
-                    : 'w-[375px] h-[650px]'
-                }`}
-              >
-                <iframe
-                  key={iframeKey}
-                  src={tool.url}
-                  title={`${tool.name} Live Sandbox`}
-                  className="w-full h-full border-none bg-white"
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          </div>
-        </section>
-      )}
-
       {/* Tab 3: Alternatives */}
       {activeTab === 'alternatives' && (
         <section className="section !py-12 max-w-7xl mx-auto px-4">
@@ -414,12 +280,6 @@ export default function ToolDetail() {
         </section>
       )}
 
-      {/* Embed Widget Generator Modal */}
-      <EmbedWidgetModal
-        isOpen={isEmbedModalOpen}
-        onClose={() => setIsEmbedModalOpen(false)}
-        tool={tool}
-      />
     </div>
   );
 }
