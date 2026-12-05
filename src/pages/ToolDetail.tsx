@@ -5,6 +5,7 @@ import { Tool } from '../types';
 import { Heart, Layers } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { ToolCard } from '../components/ToolCard';
+import ToolLogo from '../components/ToolLogo';
 
 export default function ToolDetail() {
   const { id } = useParams();
@@ -83,7 +84,7 @@ export default function ToolDetail() {
         </div>
 
         <div className="flex items-center gap-6 mb-6">
-          <div className="tool-icon-wrap !w-20 !h-20 !text-4xl shadow-xl">{tool.icon}</div>
+          <div className="tool-icon-wrap !w-20 !h-20 !text-4xl shadow-xl"><ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={48} /></div>
           <div>
             <h1 className="hero-headline reveal !mb-2 !text-[clamp(32px,5vw,64px)]" ref={addToReveal}>
               {tool.name}

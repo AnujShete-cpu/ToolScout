@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { getAllTools, TOOL_CATEGORIES } from '../lib/toolStore';
 import { Tool } from '../types';
 import { Plus, X, Sparkles, ExternalLink, RefreshCw, Trash2, Trophy, Award, Zap, CheckCircle2, ChevronRight } from 'lucide-react';
+import ToolLogo from '../components/ToolLogo';
 
 interface AIAnalysisResult {
   winnerId: number;
@@ -313,7 +314,7 @@ export default function Compare() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-3 pr-6">
                         <div className="w-12 h-12 rounded-xl bg-black2 border border-border flex items-center justify-center text-2xl flex-shrink-0">
-                          {tool.icon}
+                          <ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={28} />
                         </div>
                         <div>
                           <h3 className="font-syne font-bold text-base text-white">{tool.name}</h3>
@@ -496,7 +497,7 @@ export default function Compare() {
                     className="bg-black3 hover:bg-black4 border border-border hover:border-accent/40 rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">{tool.icon}</span>
+                      <span className="text-2xl w-8 h-8 flex items-center justify-center"><ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={28} /></span>
                       <div>
                         <div className="font-syne font-bold text-xs text-white">{tool.name}</div>
                         <div className="text-[11px] text-white3">{tool.catLabel} · {tool.price}</div>

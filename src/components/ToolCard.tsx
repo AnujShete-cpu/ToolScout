@@ -3,6 +3,7 @@ import { Heart } from 'lucide-react';
 import { Tool } from '../types';
 import { cn } from '../lib/utils';
 import React, { useState, useEffect } from 'react';
+import ToolLogo from './ToolLogo';
 
 interface ToolCardProps {
   tool: Tool;
@@ -44,7 +45,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
     >
       <div className="tool-card-num">{num}</div>
       <div className="tool-top">
-        <div className="tool-icon-wrap">{tool.icon}</div>
+        <div className="tool-icon-wrap"><ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={28} /></div>
         <div className="tool-badges">
           {tool.badges.map((badge, i) => (
             <span

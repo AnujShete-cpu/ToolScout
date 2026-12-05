@@ -3,6 +3,7 @@ import { Sparkles, MessageSquare, X, Send, Bot, ArrowRight, ExternalLink, Refres
 import { getAllTools } from '../lib/toolStore';
 import { Tool } from '../types';
 import { useNavigate } from 'react-router-dom';
+import ToolLogo from './ToolLogo';
 
 interface Message {
   id: string;
@@ -246,7 +247,7 @@ export default function ScoutAIAssistant() {
                           <span className="font-mono text-accent font-bold text-[11px]">0{idx + 1}</span>
                           <div className="flex-1">
                             <div className="font-bold text-white flex items-center gap-1">
-                              <span>{step.tool.icon}</span> {step.tool.name}
+                              <ToolLogo url={step.tool.url} name={step.tool.name} fallback={step.tool.icon} size={14} /> {step.tool.name}
                               <span className="text-[10px] text-white3 font-normal">({step.tool.catLabel})</span>
                             </div>
                             <div className="text-white3 text-[11px] mt-0.5">{step.action}</div>
@@ -271,7 +272,7 @@ export default function ScoutAIAssistant() {
                       >
                         <div className="flex items-center gap-3">
                           <div className="w-9 h-9 rounded-lg bg-black2 border border-border flex items-center justify-center text-lg">
-                            {tool.icon}
+                            <ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={22} />
                           </div>
                           <div>
                             <div className="font-syne font-bold text-xs text-white group-hover:text-accent transition-colors flex items-center gap-1.5">
