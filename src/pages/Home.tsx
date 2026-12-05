@@ -176,7 +176,7 @@ export default function Home() {
             <h2 className="sec-title">Top GitHub<br /><em>Repositories</em></h2>
             <p className="sec-desc !text-left !self-start mt-4">Curated, star-ranked repositories for autonomous agents, local LLMs, and inference frameworks. Sort, explore, and keep them.</p>
           </div>
-          <button className="btn-primary self-end" onClick={() => navigate('/repos')}>All Repos ({GITHUB_REPOS.length}) →</button>
+          <button className="btn-primary self-end" onClick={() => navigate('/repos')}>All Repos →</button>
         </div>
         <div className="tools-grid">
           {topFeaturedRepos.map((repo, idx) => (
@@ -184,7 +184,7 @@ export default function Home() {
           ))}
         </div>
         <div className="mt-10 flex justify-center">
-          <button className="btn-primary bg-accent text-black border-none" onClick={() => navigate('/repos')}>Explore & Sort All {GITHUB_REPOS.length} Repositories →</button>
+          <button className="btn-primary bg-accent text-black border-none" onClick={() => navigate('/repos')}>Explore More Repositories →</button>
         </div>
       </section>
 
