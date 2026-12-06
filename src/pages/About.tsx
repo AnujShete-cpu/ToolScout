@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 
 // Set this to the address people should write to. The Contact block stays hidden until it is filled in.
-const CONTACT_EMAIL = '';
+const CONTACT_EMAIL = 'anujshete8@gmail.com';
 
 export default function About() {
   return (
