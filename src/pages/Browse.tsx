@@ -17,6 +17,7 @@ export default function Browse() {
   const [filter, setFilter] = useState(searchParams.get('filter') || 'all');
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [catFilter, setCatFilter] = useState(searchParams.get('cat') || 'all');
+  const [catsExpanded, setCatsExpanded] = useState(false);
   const [tagFilter, setTagFilter] = useState(searchParams.get('tag') || '');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(isAdminAuthenticated());
@@ -82,6 +83,13 @@ export default function Browse() {
   const categories = getCategorySummaries(tools);
   const mainTags = getMainTags(tools);
 
+  // Collapsed bar shows the biggest categories, plus the selected one so it is never hidden.
+  const COLLAPSED_CATEGORY_COUNT = 6;
+  const visibleCategories = catsExpanded
+    ? categories
+    : categories.filter((c, i) => i < COLLAPSED_CATEGORY_COUNT || c.value === activeCat);
+  const hiddenCount = catsExpanded ? 0 : categories.length - visibleCategories.length;
+
   return (
     <div className="page active">
       <div className="browse-header">
@@ -106,7 +114,7 @@ export default function Browse() {
           >
             All ({tools.length})
           </button>
-          {categories.map(cat => (
+          {visibleCategories.map(cat => (
             <button
               key={cat.value}
               className={cn("tfilter", activeCat === cat.value && "active")}
@@ -115,6 +123,24 @@ export default function Browse() {
               {cat.icon} {cat.label} ({cat.count})
             </button>
           ))}
+          {hiddenCount > 0 && (
+            <button
+              className="tfilter !border-dashed"
+              aria-expanded={catsExpanded}
+              onClick={() => setCatsExpanded(true)}
+            >
+              + {hiddenCount} more ▾
+            </button>
+          )}
+          {catsExpanded && categories.length > COLLAPSED_CATEGORY_COUNT && (
+            <button
+              className="tfilter !border-dashed"
+              aria-expanded={catsExpanded}
+              onClick={() => setCatsExpanded(false)}
+            >
+              Show less ▴
+            </button>
+          )}
         </div>
 
         {mainTags.length > 0 && (
