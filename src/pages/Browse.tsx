@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { getAllTools } from '../lib/toolStore';
-import { getCategorySummaries, getMainTags, resolveCategory, toolHasTag } from '../lib/taxonomy';
+import { getCategorySummaries, resolveCategory, toolHasTag } from '../lib/taxonomy';
 import { searchTools } from '../lib/search';
 import { ToolCard } from '../components/ToolCard';
 import { Tool } from '../types';
@@ -81,7 +81,6 @@ export default function Browse() {
   };
 
   const categories = getCategorySummaries(tools);
-  const mainTags = getMainTags(tools);
 
   // Collapsed bar shows the biggest categories, plus the selected one so it is never hidden.
   const COLLAPSED_CATEGORY_COUNT = 6;
@@ -142,21 +141,6 @@ export default function Browse() {
             </button>
           )}
         </div>
-
-        {mainTags.length > 0 && (
-          <div className="tools-filters wrap reveal" ref={addToReveal} aria-label="Popular tags">
-            <span className="text-white3 text-[11px] font-mono uppercase self-center mr-1">Tags</span>
-            {mainTags.map(({ tag, count }) => (
-              <button
-                key={tag}
-                className={cn("tfilter", tagFilter.toLowerCase() === tag && "active")}
-                onClick={() => { const next = tagFilter.toLowerCase() === tag ? '' : tag; setTagFilter(next); updateParam('tag', next); }}
-              >
-                #{tag} ({count})
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
       <section className="section !pt-[60px]">
