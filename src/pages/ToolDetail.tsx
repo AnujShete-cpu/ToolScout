@@ -6,6 +6,7 @@ import { Heart, Layers } from 'lucide-react';
 import { cn } from '../lib/utils';
 import { ToolCard } from '../components/ToolCard';
 import ToolLogo from '../components/ToolLogo';
+import ToolPreview from '../components/ToolPreview';
 
 export default function ToolDetail() {
   const { id } = useParams();
@@ -139,6 +140,11 @@ export default function ToolDetail() {
             <Heart size={20} fill={isBookmarked ? "currentColor" : "none"} />
           </button>
         </div>
+      </section>
+
+      {/* Website preview (shown only when a screenshot exists) */}
+      <section className="section !py-0 !pb-10">
+        <ToolPreview key={tool.id} tool={tool} />
       </section>
 
       {/* Alternatives */}
