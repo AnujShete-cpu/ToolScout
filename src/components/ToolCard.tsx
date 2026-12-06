@@ -3,6 +3,7 @@ import { Heart } from 'lucide-react';
 import { Tool } from '../types';
 import { cn } from '../lib/utils';
 import React, { useState, useEffect } from 'react';
+import ToolLogo from './ToolLogo';
 
 interface ToolCardProps {
   tool: Tool;
@@ -44,7 +45,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
     >
       <div className="tool-card-num">{num}</div>
       <div className="tool-top">
-        <div className="tool-icon-wrap">{tool.icon}</div>
+        <div className="tool-icon-wrap"><ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={28} /></div>
         <div className="tool-badges">
           {tool.badges.map((badge, i) => (
             <span
@@ -74,7 +75,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
             className="tool-tag"
             onClick={(e) => {
               e.stopPropagation();
-              navigate(`/browse?q=${encodeURIComponent(tag)}`);
+              navigate(`/browse?tag=${encodeURIComponent(tag)}`);
             }}
           >
             {tag}
@@ -84,9 +85,6 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
       <div className="tool-footer">
         <div>
           <div className={cn("tool-price", tool.priceClass)}>{tool.price}</div>
-          <div className="tool-rating">
-            <span className="stars">{tool.stars}</span> {tool.rating} ({tool.ratingCount})
-          </div>
         </div>
         <div className="flex items-center gap-2">
           <button

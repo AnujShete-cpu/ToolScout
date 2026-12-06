@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Heart } from 'lucide-react';
 import { GitHubRepo } from '../types';
 import { cn } from '../lib/utils';
+import ToolLogo from './ToolLogo';
 
 interface GitHubRepoCardProps {
   repo: GitHubRepo;
@@ -50,7 +51,7 @@ export const GitHubRepoCard: React.FC<GitHubRepoCardProps> = ({ repo, index, onB
       <div className="tool-card-num">{num}</div>
       <div className="tool-top">
         <div className="tool-icon-wrap">
-          <span className="text-2xl">{repo.icon || '🤖'}</span>
+          <ToolLogo url={`https://github.com/${repo.owner}`} name={repo.owner} fallback={repo.icon || '🤖'} size={28} />
         </div>
         <div className="tool-badges">
           <span className="badge badge-free">FREE</span>
@@ -80,7 +81,7 @@ export const GitHubRepoCard: React.FC<GitHubRepoCardProps> = ({ repo, index, onB
         <div>
           <div className="tool-price free">Free</div>
           <div className="tool-rating">
-            <span className="stars">★★★★★</span> 4.8 ({repo.starsFormatted})
+            <span className="stars">★</span> {repo.starsFormatted} stars
           </div>
         </div>
         <div className="flex items-center gap-2">

@@ -10,6 +10,7 @@ import HowItWorks from './pages/HowItWorks';
 import ToolDetail from './pages/ToolDetail';
 import Profile from './pages/Profile';
 import ComingSoon from './pages/ComingSoon';
+import About from './pages/About';
 import ManageTools from './pages/ManageTools';
 import Compare from './pages/Compare';
 import ScrollToTop from './components/ScrollToTop';
@@ -32,6 +33,7 @@ export default function App() {
             <Route path="/how-it-works" element={<HowItWorks />} />
             <Route path="/tool/:id" element={<ToolDetail />} />
             <Route path="/profile" element={<Profile />} />
+            <Route path="/about" element={<About />} />
             <Route path="/coming-soon" element={<ComingSoon />} />
             <Route path="*" element={<ComingSoon />} />
           </Routes>

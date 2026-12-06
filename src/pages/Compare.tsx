@@ -1,8 +1,10 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { getAllTools, TOOL_CATEGORIES } from '../lib/toolStore';
+import { getAllTools } from '../lib/toolStore';
+import { getCategorySummaries, getCategoryMeta, resolveCategory } from '../lib/taxonomy';
 import { Tool } from '../types';
 import { Plus, X, Sparkles, ExternalLink, RefreshCw, Trash2, Trophy, Award, Zap, CheckCircle2, ChevronRight } from 'lucide-react';
+import ToolLogo from '../components/ToolLogo';
 
 interface AIAnalysisResult {
   winnerId: number;
@@ -34,7 +36,7 @@ export default function Compare() {
 
     if (!isInitialized.current) {
       isInitialized.current = true;
-      const catParam = searchParams.get('cat') || 'coding';
+      const catParam = resolveCategory(tools, searchParams.get('cat') || 'coding');
       setSelectedCat(catParam);
 
       const idsParam = searchParams.get('tools');
@@ -216,9 +218,8 @@ export default function Compare() {
           Step 1: Choose Category To Compare
         </div>
         <div className="flex flex-wrap items-center justify-center gap-2 max-w-4xl mx-auto">
-          {TOOL_CATEGORIES.filter(c => c.value !== 'all').map(cat => {
-            const count = allTools.filter(t => t.cat === cat.value).length;
-            if (count === 0) return null;
+          {getCategorySummaries(allTools).map(cat => {
+            const count = cat.count;
             const isSelected = selectedCat === cat.value;
             return (
               <button
@@ -246,7 +247,7 @@ export default function Compare() {
         <div className="font-syne text-xs uppercase text-white font-bold flex items-center gap-2">
           <span>Comparing in:</span>
           <span className="text-accent bg-accent/10 border border-accent/30 px-2.5 py-1 rounded-lg">
-            {TOOL_CATEGORIES.find(c => c.value === selectedCat)?.label || selectedCat}
+            {getCategoryMeta(selectedCat).label}
           </span>
           <span className="text-white3 text-[11px]">({selectedTools.length}/4 tools selected)</span>
         </div>
@@ -313,7 +314,7 @@ export default function Compare() {
                     <div className="space-y-4">
                       <div className="flex items-center gap-3 pr-6">
                         <div className="w-12 h-12 rounded-xl bg-black2 border border-border flex items-center justify-center text-2xl flex-shrink-0">
-                          {tool.icon}
+                          <ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={28} />
                         </div>
                         <div>
                           <h3 className="font-syne font-bold text-base text-white">{tool.name}</h3>
@@ -327,8 +328,8 @@ export default function Compare() {
                           <span className="font-mono text-accent font-bold">{tool.price}</span>
                         </div>
                         <div className="flex justify-between text-xs">
-                          <span className="text-white3">User Rating</span>
-                          <span className="text-[#f0c040]">★ {tool.rating} ({tool.ratingCount})</span>
+                          <span className="text-white3">Tags</span>
+                          <span className="text-white2 text-right">{tool.tags.slice(0, 3).join(', ')}</span>
                         </div>
                         <div className="flex justify-between text-xs">
                           <span className="text-white3">Category</span>
@@ -417,7 +418,7 @@ export default function Compare() {
         <span className="text-white3 text-xs mt-2.5">
           {selectedTools.length < 2
             ? 'Add at least 2 tools above to run the comparison algorithm'
-            : `Evaluates ${selectedTools.length} ${TOOL_CATEGORIES.find(c => c.value === selectedCat)?.label || selectedCat} tools across rating, pricing value, and capability depth`}
+            : `Evaluates ${selectedTools.length} ${getCategoryMeta(selectedCat).label} tools across rating, pricing value, and capability depth`}
         </span>
       </div>
 
@@ -465,7 +466,7 @@ export default function Compare() {
             <div className="p-4 bg-black3 border-b border-border flex items-center justify-between">
               <div>
                 <div className="font-syne font-bold text-sm text-white uppercase tracking-wider">
-                  Select {TOOL_CATEGORIES.find(c => c.value === selectedCat)?.label} Tool
+                  Select {getCategoryMeta(selectedCat).label} Tool
                 </div>
                 <div className="text-[11px] text-white3">
                   Only tools in "{selectedCat}" are shown for logical comparison
@@ -496,7 +497,7 @@ export default function Compare() {
                     className="bg-black3 hover:bg-black4 border border-border hover:border-accent/40 rounded-xl p-3 flex items-center justify-between cursor-pointer transition-all"
                   >
                     <div className="flex items-center gap-3">
-                      <span className="text-2xl">{tool.icon}</span>
+                      <span className="text-2xl w-8 h-8 flex items-center justify-center"><ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={28} /></span>
                       <div>
                         <div className="font-syne font-bold text-xs text-white">{tool.name}</div>
                         <div className="text-[11px] text-white3">{tool.catLabel} · {tool.price}</div>

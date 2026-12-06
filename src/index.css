@@ -469,6 +469,19 @@
     color: var(--black);
   }
 
+  /* Wrapping chip layout for pages with many categories and tags */
+  .tools-filters.wrap {
+    flex-wrap: wrap;
+    gap: 8px;
+    border: none;
+    width: 100%;
+    margin-bottom: 16px;
+  }
+  .tools-filters.wrap .tfilter {
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+  }
+
   .tools-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);

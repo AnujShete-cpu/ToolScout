@@ -1,25 +1,17 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { getAllTools } from '../lib/toolStore';
+import { getCategorySummaries, OTHER_CATEGORY } from '../lib/taxonomy';
 import { GITHUB_REPOS } from '../data/githubRepos';
 import { Tool } from '../types';
 import { cn } from '../lib/utils';
 import { ToolCard } from '../components/ToolCard';
 import { GitHubRepoCard } from '../components/GitHubRepoCard';
-import ReviewModal from '../components/ReviewModal';
-
-const DEFAULT_REVIEWS = [
-  { id: 1, name: 'Sarah K.', role: 'Freelance Designer', text: 'Finally a directory that actually understands what I\'m looking for. Searched "make my photos look professional" and got exactly the right tools.', rating: 5, date: '2026-03-01' },
-  { id: 2, name: 'Marcus T.', role: 'Startup Founder', text: 'Used to waste hours comparing AI tools. Starkive cut that down to minutes. The intent-matching is genuinely different from anything else out there.', rating: 5, date: '2026-03-05' },
-  { id: 3, name: 'Priya M.', role: 'Content Creator', text: 'The category breakdown and tagging system makes it so easy to discover tools I never would have found otherwise. Bookmarking everything!', rating: 5, date: '2026-03-10' },
-];
 
 export default function Home() {
   const navigate = useNavigate();
   const [heroSearch, setHeroSearch] = useState('');
-  const [globalReviews, setGlobalReviews] = useState<any[]>(DEFAULT_REVIEWS);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [tools, setTools] = useState<Tool[]>([]);
 
@@ -29,14 +21,8 @@ export default function Home() {
     setTools(getAllTools());
   };
 
-  const loadReviews = () => {
-    const stored = JSON.parse(localStorage.getItem('starkive_global_reviews') || '[]');
-    setGlobalReviews(stored.length > 0 ? stored : DEFAULT_REVIEWS);
-  };
-
   useEffect(() => {
     loadTools();
-    loadReviews();
 
     const handleToolsUpdated = () => loadTools();
     window.addEventListener('starkive_tools_updated', handleToolsUpdated);
@@ -67,18 +53,18 @@ export default function Home() {
     if (heroSearch.trim()) navigate(`/browse?q=${encodeURIComponent(heroSearch)}`);
   };
 
-  const getCategoryCount = (cat: string) => tools.filter(t => t.cat === cat).length;
-
-  const categories = [
-    { id: '01', icon: '🎬', name: 'Video', desc: 'Generate and edit video content', count: `${getCategoryCount('video')} tools`, cat: 'video' },
-    { id: '02', icon: '🖼️', name: 'Image', desc: 'Edit and generate visuals', count: `${getCategoryCount('image')} tools`, cat: 'image' },
-    { id: '03', icon: '✍️', name: 'Writing', desc: 'Copy, blogs, and marketing content', count: `${getCategoryCount('writing')} tools`, cat: 'writing' },
-    { id: '04', icon: '🎙️', name: 'Audio', desc: 'Voice synthesis and music', count: `${getCategoryCount('audio')} tools`, cat: 'audio' },
-    { id: '05', icon: '💻', name: 'Coding', desc: 'Build apps and websites', count: `${getCategoryCount('coding')} tools`, cat: 'coding' },
-    { id: '06', icon: '🎨', name: 'Design', desc: 'Logos and brand identity', count: `${getCategoryCount('generation')} tools`, cat: 'generation' },
-    { id: '07', icon: '⚡', name: 'Productivity', desc: 'Workflows and AI agents', count: `${getCategoryCount('productivity')} tools`, cat: 'productivity' },
-    { id: '08', icon: '📈', name: 'Marketing', desc: 'Product photos and ads', count: `${getCategoryCount('marketing')} tools`, cat: 'marketing' },
-  ];
+  // The eight biggest categories (Other is left for the Categories page).
+  const categories = getCategorySummaries(tools)
+    .filter(c => c.value !== OTHER_CATEGORY)
+    .slice(0, 8)
+    .map((c, i) => ({
+      id: String(i + 1).padStart(2, '0'),
+      icon: c.icon,
+      name: c.label,
+      desc: c.desc,
+      count: `${c.count} tools`,
+      cat: c.value,
+    }));
 
   const totalToolCount = tools.length || 200;
   const featuredTools = tools.filter(t => t.featured).slice(0, 6);
@@ -176,7 +162,7 @@ export default function Home() {
             <h2 className="sec-title">Top GitHub<br /><em>Repositories</em></h2>
             <p className="sec-desc !text-left !self-start mt-4">Curated, star-ranked repositories for autonomous agents, local LLMs, and inference frameworks. Sort, explore, and keep them.</p>
           </div>
-          <button className="btn-primary self-end" onClick={() => navigate('/repos')}>All Repos ({GITHUB_REPOS.length}) →</button>
+          <button className="btn-primary self-end" onClick={() => navigate('/repos')}>All Repos →</button>
         </div>
         <div className="tools-grid">
           {topFeaturedRepos.map((repo, idx) => (
@@ -184,7 +170,7 @@ export default function Home() {
           ))}
         </div>
         <div className="mt-10 flex justify-center">
-          <button className="btn-primary bg-accent text-black border-none" onClick={() => navigate('/repos')}>Explore & Sort All {GITHUB_REPOS.length} Repositories →</button>
+          <button className="btn-primary bg-accent text-black border-none" onClick={() => navigate('/repos')}>Explore More Repositories →</button>
         </div>
       </section>
 
@@ -213,14 +199,10 @@ export default function Home() {
           <div className="cat-scroll-inner">
             {[...Array(2)].map((_, i) => (
               <React.Fragment key={i}>
-                <div className="cat-scroll-item">🎬 Video <span className="cat-num">{getCategoryCount('video')}</span></div>
                 <div className="cat-scroll-item">⭐ Repos <span className="cat-num">{GITHUB_REPOS.length}</span></div>
-                <div className="cat-scroll-item">🖼️ Image <span className="cat-num">{getCategoryCount('image')}</span></div>
-                <div className="cat-scroll-item">✍️ Writing <span className="cat-num">{getCategoryCount('writing')}</span></div>
-                <div className="cat-scroll-item">🎙️ Audio <span className="cat-num">{getCategoryCount('audio')}</span></div>
-                <div className="cat-scroll-item">🎨 Design <span className="cat-num">{getCategoryCount('generation')}</span></div>
-                <div className="cat-scroll-item">💻 Code <span className="cat-num">{getCategoryCount('coding')}</span></div>
-                <div className="cat-scroll-item">⚡ Productivity <span className="cat-num">{getCategoryCount('productivity')}</span></div>
+                {categories.map(c => (
+                  <div key={c.cat} className="cat-scroll-item">{c.icon} {c.name} <span className="cat-num">{c.count.replace(' tools', '')}</span></div>
+                ))}
               </React.Fragment>
             ))}
           </div>
@@ -248,41 +230,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Real Users Section (No fade animation, solid rendering) */}
-      <section className="section border-t border-border">
-        <div className="section-row">
-          <div className="section-title-block">
-            <div className="sec-label">Real Users</div>
-            <h2 className="sec-title">What they're<br /><em>saying</em></h2>
-          </div>
-        </div>
-        <div className="testimonials-grid">
-          {globalReviews.map((r, i) => (
-            <div key={r.id || i} className="testimonial">
-              <p className="testimonial-quote">{r.text}</p>
-              <div className="testimonial-author">
-                <div
-                  className="author-avatar"
-                  style={{
-                    backgroundColor: i % 3 === 0 ? 'rgba(200,255,0,0.12)' : i % 3 === 1 ? 'rgba(255,69,0,0.12)' : 'rgba(255,255,255,0.06)',
-                    color: i % 3 === 0 ? 'var(--accent)' : i % 3 === 1 ? 'var(--accent2)' : 'var(--white2)'
-                  }}
-                >
-                  {r.name.split(' ').map((n: string) => n[0]).join('')}
-                </div>
-                <div>
-                  <div className="author-name">{r.name}</div>
-                  <div className="author-role">{r.role || 'Starkive User'}</div>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="mt-10 flex justify-center">
-          <button className="btn-primary bg-accent text-black border-none" onClick={() => setIsReviewModalOpen(true)}>Leave a Review</button>
-        </div>
-      </section>
-
       {/* FAQ (No fade animation, solid rendering) */}
       <section className="section">
         <div className="section-row">
@@ -293,12 +240,11 @@ export default function Home() {
         </div>
         <div className="faq-list">
           {[
-            { q: "Is searching for tools really free?", a: "Yes, always. Users search, browse, compare, bookmark, and review tools at zero cost. We charge founders for premium placement — never users for discovery." },
+            { q: "Is searching for tools really free?", a: "Yes, always. Users search, browse, compare, and bookmark tools at zero cost. We charge founders for premium placement — never users for discovery." },
             { q: "How is this different from other AI directories?", a: "Most directories are keyword-based — you have to know the tool's name. Starkive uses intent-matching: describe a problem in plain English and we map it to tools by meaning. We also curate — we only list tools we've verified." },
             { q: "How do I find and keep GitHub repositories?", a: "Visit the GitHub Repos page from the navigation or hero section. You can sort by stars or forks, filter by programming language, and click 'Keep' to save repositories to your personal profile." },
-            { q: "How often is the directory updated?", a: "We update our directory daily with new tools and verified reviews to keep you at the cutting edge of AI." },
-            { q: "Can I submit my own AI tool?", a: "Absolutely! We love discovering new tools. Use the 'List Your Tool' section below to submit your tool for review." },
-            { q: "Are the reviews from real users?", a: "Yes, all reviews are submitted by real users and verified by our team to ensure authenticity and helpfulness." }
+            { q: "How often is the directory updated?", a: "We add new tools regularly to keep you at the cutting edge of AI." },
+            { q: "Can I submit my own AI tool?", a: "Absolutely! We love discovering new tools. Use the 'List Your Tool' section below to submit your tool for review." }
           ].map((faq, i) => (
             <div key={i} className={cn("faq-item", openFaq === i && "open")}>
               <div className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
@@ -339,12 +285,6 @@ export default function Home() {
           <button className="btn-primary" onClick={() => navigate('/browse')}>Browse Tools →</button>
         </div>
       </div>
-
-      <ReviewModal
-        isOpen={isReviewModalOpen}
-        onClose={() => setIsReviewModalOpen(false)}
-        onSuccess={loadReviews}
-      />
 
       {toast && (
         <div className="toast show">{toast}</div>

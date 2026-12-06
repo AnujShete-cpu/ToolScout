@@ -5,6 +5,7 @@ import { Tool } from '../types';
 import AddToolModal from '../components/AddToolModal';
 import { useNavigate } from 'react-router-dom';
 import { isAdminAuthenticated, loginAdmin, logoutAdmin, setAdminPasscode } from '../lib/adminAuth';
+import ToolLogo from '../components/ToolLogo';
 
 export default function ManageTools() {
   const navigate = useNavigate();
@@ -357,7 +358,7 @@ export default function ManageTools() {
                       <td className="p-4 font-mono text-white3">{tool.id}</td>
                       <td className="p-4">
                         <div className="flex items-center gap-3">
-                          <span className="text-2xl">{tool.icon}</span>
+                          <span className="text-2xl w-8 h-8 flex items-center justify-center"><ToolLogo url={tool.url} name={tool.name} fallback={tool.icon} size={28} /></span>
                           <div>
                             <div className="font-syne font-bold text-white flex items-center gap-2">
                               {tool.name}

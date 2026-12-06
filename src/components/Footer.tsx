@@ -25,15 +25,14 @@ export default function Footer() {
           <div className="footer-col-title">Resources</div>
           <ul className="footer-links">
             <li><Link to="/how-it-works">How It Works</Link></li>
-            <li><Link to="/how-it-works">Widget Embedding</Link></li>
             <li><Link to="/coming-soon">API & Integrations</Link></li>
           </ul>
         </div>
         <div>
           <div className="footer-col-title">Company</div>
           <ul className="footer-links">
-            <li><Link to="/how-it-works">About Us</Link></li>
-            <li><Link to="/coming-soon">Contact</Link></li>
+            <li><Link to="/about">About Us</Link></li>
+            <li><Link to="/about#contact">Contact</Link></li>
           </ul>
         </div>
       </div>
