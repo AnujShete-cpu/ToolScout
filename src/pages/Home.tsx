@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { getAllTools } from '../lib/toolStore';
+import { getCategorySummaries, OTHER_CATEGORY } from '../lib/taxonomy';
 import { GITHUB_REPOS } from '../data/githubRepos';
 import { Tool } from '../types';
 import { cn } from '../lib/utils';
@@ -52,18 +53,18 @@ export default function Home() {
     if (heroSearch.trim()) navigate(`/browse?q=${encodeURIComponent(heroSearch)}`);
   };
 
-  const getCategoryCount = (cat: string) => tools.filter(t => t.cat === cat).length;
-
-  const categories = [
-    { id: '01', icon: '🎬', name: 'Video', desc: 'Generate and edit video content', count: `${getCategoryCount('video')} tools`, cat: 'video' },
-    { id: '02', icon: '🖼️', name: 'Image', desc: 'Edit and generate visuals', count: `${getCategoryCount('image')} tools`, cat: 'image' },
-    { id: '03', icon: '✍️', name: 'Writing', desc: 'Copy, blogs, and marketing content', count: `${getCategoryCount('writing')} tools`, cat: 'writing' },
-    { id: '04', icon: '🎙️', name: 'Audio', desc: 'Voice synthesis and music', count: `${getCategoryCount('audio')} tools`, cat: 'audio' },
-    { id: '05', icon: '💻', name: 'Coding', desc: 'Build apps and websites', count: `${getCategoryCount('coding')} tools`, cat: 'coding' },
-    { id: '06', icon: '🎨', name: 'Design', desc: 'Logos and brand identity', count: `${getCategoryCount('generation')} tools`, cat: 'generation' },
-    { id: '07', icon: '⚡', name: 'Productivity', desc: 'Workflows and AI agents', count: `${getCategoryCount('productivity')} tools`, cat: 'productivity' },
-    { id: '08', icon: '📈', name: 'Marketing', desc: 'Product photos and ads', count: `${getCategoryCount('marketing')} tools`, cat: 'marketing' },
-  ];
+  // The eight biggest categories (Other is left for the Categories page).
+  const categories = getCategorySummaries(tools)
+    .filter(c => c.value !== OTHER_CATEGORY)
+    .slice(0, 8)
+    .map((c, i) => ({
+      id: String(i + 1).padStart(2, '0'),
+      icon: c.icon,
+      name: c.label,
+      desc: c.desc,
+      count: `${c.count} tools`,
+      cat: c.value,
+    }));
 
   const totalToolCount = tools.length || 200;
   const featuredTools = tools.filter(t => t.featured).slice(0, 6);
@@ -198,14 +199,10 @@ export default function Home() {
           <div className="cat-scroll-inner">
             {[...Array(2)].map((_, i) => (
               <React.Fragment key={i}>
-                <div className="cat-scroll-item">🎬 Video <span className="cat-num">{getCategoryCount('video')}</span></div>
                 <div className="cat-scroll-item">⭐ Repos <span className="cat-num">{GITHUB_REPOS.length}</span></div>
-                <div className="cat-scroll-item">🖼️ Image <span className="cat-num">{getCategoryCount('image')}</span></div>
-                <div className="cat-scroll-item">✍️ Writing <span className="cat-num">{getCategoryCount('writing')}</span></div>
-                <div className="cat-scroll-item">🎙️ Audio <span className="cat-num">{getCategoryCount('audio')}</span></div>
-                <div className="cat-scroll-item">🎨 Design <span className="cat-num">{getCategoryCount('generation')}</span></div>
-                <div className="cat-scroll-item">💻 Code <span className="cat-num">{getCategoryCount('coding')}</span></div>
-                <div className="cat-scroll-item">⚡ Productivity <span className="cat-num">{getCategoryCount('productivity')}</span></div>
+                {categories.map(c => (
+                  <div key={c.cat} className="cat-scroll-item">{c.icon} {c.name} <span className="cat-num">{c.count.replace(' tools', '')}</span></div>
+                ))}
               </React.Fragment>
             ))}
           </div>

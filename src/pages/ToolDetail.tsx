@@ -99,9 +99,6 @@ export default function ToolDetail() {
 
         <div className="tool-badges reveal !justify-start mb-6" ref={addToReveal}>
           <span className="badge bg-white/10 text-xs py-1.5 px-3">{tool.price}</span>
-          <span className="badge bg-white/10 text-xs py-1.5 px-3">
-            <span className="stars">{tool.stars}</span> {tool.rating}
-          </span>
           {tool.featured && (
             <span className="badge badge-feat text-xs py-1.5 px-3">★ Top Featured Pick</span>
           )}
@@ -109,16 +106,25 @@ export default function ToolDetail() {
 
         <p className="hero-sub reveal !max-w-[700px] !text-lg" ref={addToReveal}>{tool.desc}</p>
 
-        <div className="tool-tags reveal mb-8" ref={addToReveal}>
-          {tool.tags.map(tag => (
+        <div className="reveal mb-8" ref={addToReveal}>
+          <div className="text-white3 text-[11px] font-mono uppercase tracking-wider mb-2">Category &amp; tags</div>
+          <div className="tool-tags">
             <span
-              key={tag}
-              className="tool-tag !text-xs !py-1.5 !px-3 hover:border-accent cursor-pointer"
-              onClick={() => navigate(`/browse?q=${encodeURIComponent(tag)}`)}
+              className="tool-tag !text-xs !py-1.5 !px-3 !border-accent !text-accent cursor-pointer"
+              onClick={() => navigate(`/browse?cat=${tool.cat}`)}
             >
-              #{tag}
+              {tool.catLabel}
             </span>
-          ))}
+            {tool.tags.map(tag => (
+              <span
+                key={tag}
+                className="tool-tag !text-xs !py-1.5 !px-3 hover:border-accent cursor-pointer"
+                onClick={() => navigate(`/browse?tag=${encodeURIComponent(tag)}`)}
+              >
+                #{tag}
+              </span>
+            ))}
+          </div>
         </div>
 
         <div className="hero-actions reveal flex-wrap" ref={addToReveal}>

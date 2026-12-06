@@ -81,7 +81,7 @@ export const GitHubRepoCard: React.FC<GitHubRepoCardProps> = ({ repo, index, onB
         <div>
           <div className="tool-price free">Free</div>
           <div className="tool-rating">
-            <span className="stars">★★★★★</span> 4.8 ({repo.starsFormatted})
+            <span className="stars">★</span> {repo.starsFormatted} stars
           </div>
         </div>
         <div className="flex items-center gap-2">

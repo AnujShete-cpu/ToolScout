@@ -10,6 +10,9 @@ export interface Tool {
   name: string;
   cat: string;
   catLabel: string;
+  /** The category the tool was filed under before small categories were grouped into Other. */
+  baseCat?: string;
+  baseCatLabel?: string;
   icon: string;
   match: string;
   desc: string;
@@ -22,6 +25,8 @@ export interface Tool {
   stars: string;
   featured: boolean;
   url: string;
+  /** Optional preview screenshot, e.g. /images/tools/chatgpt.jpg */
+  image?: string;
 }
 
 export interface GitHubRepo {

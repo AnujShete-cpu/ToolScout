@@ -75,7 +75,7 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
             className="tool-tag"
             onClick={(e) => {
               e.stopPropagation();
-              navigate(`/browse?q=${encodeURIComponent(tag)}`);
+              navigate(`/browse?tag=${encodeURIComponent(tag)}`);
             }}
           >
             {tag}
@@ -85,9 +85,6 @@ export const ToolCard: React.FC<ToolCardProps> = ({ tool }) => {
       <div className="tool-footer">
         <div>
           <div className={cn("tool-price", tool.priceClass)}>{tool.price}</div>
-          <div className="tool-rating">
-            <span className="stars">{tool.stars}</span> {tool.rating} ({tool.ratingCount})
-          </div>
         </div>
         <div className="flex items-center gap-2">
           <button

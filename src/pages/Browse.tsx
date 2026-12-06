@@ -1,6 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { getAllTools, TOOL_CATEGORIES } from '../lib/toolStore';
+import { getAllTools } from '../lib/toolStore';
+import { getCategorySummaries, getMainTags, resolveCategory, toolHasTag } from '../lib/taxonomy';
+import { searchTools } from '../lib/search';
 import { ToolCard } from '../components/ToolCard';
 import { Tool } from '../types';
 import { cn } from '../lib/utils';
@@ -15,6 +17,7 @@ export default function Browse() {
   const [filter, setFilter] = useState(searchParams.get('filter') || 'all');
   const [query, setQuery] = useState(searchParams.get('q') || '');
   const [catFilter, setCatFilter] = useState(searchParams.get('cat') || 'all');
+  const [tagFilter, setTagFilter] = useState(searchParams.get('tag') || '');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(isAdminAuthenticated());
 
@@ -39,6 +42,7 @@ export default function Browse() {
     const q = searchParams.get('q');
     const c = searchParams.get('cat');
     const f = searchParams.get('filter');
+    setTagFilter(searchParams.get('tag') || '');
     if (q !== null) setQuery(q);
     if (c !== null) setCatFilter(c);
     if (f !== null) setFilter(f);
@@ -59,21 +63,24 @@ export default function Browse() {
     if (el && !revealRefs.current.includes(el)) revealRefs.current.push(el);
   };
 
-  const filteredTools = tools.filter(t => {
-    const matchesFilter = filter === 'all' ? true : filter === 'featured' ? t.featured : true;
-    const matchesCat = catFilter === 'all' ? true : t.cat === catFilter;
-    const q = query.toLowerCase().trim();
-    const matchesQuery = !q ? true : (
-      t.name.toLowerCase().includes(q) ||
-      t.desc.toLowerCase().includes(q) ||
-      t.match.toLowerCase().includes(q) ||
-      t.tags.some(tag => tag.toLowerCase().includes(q)) ||
-      t.catLabel.toLowerCase().includes(q)
-    );
-    return matchesFilter && matchesCat && matchesQuery;
-  });
+  const activeCat = resolveCategory(tools, catFilter);
+  const matchesFilters = (t: Tool) => {
+    const matchesFilter = filter === 'featured' ? t.featured : true;
+    const matchesCat = activeCat === 'all' ? true : t.cat === activeCat;
+    const matchesTag = tagFilter ? toolHasTag(t, tagFilter) : true;
+    return matchesFilter && matchesCat && matchesTag;
+  };
+  // Ranked results when searching, original order otherwise.
+  const filteredTools = searchTools(tools.filter(matchesFilters), query);
 
-  const categories = ['all', ...Array.from(new Set(tools.map(t => t.cat)))];
+  const updateParam = (key: string, value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value && value !== 'all') next.set(key, value); else next.delete(key);
+    setSearchParams(next, { replace: true });
+  };
+
+  const categories = getCategorySummaries(tools);
+  const mainTags = getMainTags(tools);
 
   return (
     <div className="page active">
@@ -88,26 +95,42 @@ export default function Browse() {
             type="text"
             placeholder="Search by name, category, feature or problem…"
             value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            onChange={(e) => { setQuery(e.target.value); updateParam('q', e.target.value); }}
           />
-          <button onClick={() => {}}>Search</button>
         </div>
 
-        <div className="tools-filters reveal" ref={addToReveal}>
-          {categories.map(cat => {
-            const foundCat = TOOL_CATEGORIES.find(c => c.value === cat);
-            const label = foundCat ? foundCat.label : cat.charAt(0).toUpperCase() + cat.slice(1);
-            return (
-              <button
-                key={String(cat)}
-                className={cn("tfilter", catFilter === cat && "active")}
-                onClick={() => setCatFilter(String(cat))}
-              >
-                {label}
-              </button>
-            );
-          })}
+        <div className="tools-filters wrap reveal" ref={addToReveal}>
+          <button
+            className={cn("tfilter", activeCat === 'all' && "active")}
+            onClick={() => { setCatFilter('all'); updateParam('cat', 'all'); }}
+          >
+            All ({tools.length})
+          </button>
+          {categories.map(cat => (
+            <button
+              key={cat.value}
+              className={cn("tfilter", activeCat === cat.value && "active")}
+              onClick={() => { setCatFilter(cat.value); updateParam('cat', cat.value); }}
+            >
+              {cat.icon} {cat.label} ({cat.count})
+            </button>
+          ))}
         </div>
+
+        {mainTags.length > 0 && (
+          <div className="tools-filters wrap reveal" ref={addToReveal} aria-label="Popular tags">
+            <span className="text-white3 text-[11px] font-mono uppercase self-center mr-1">Tags</span>
+            {mainTags.map(({ tag, count }) => (
+              <button
+                key={tag}
+                className={cn("tfilter", tagFilter.toLowerCase() === tag && "active")}
+                onClick={() => { const next = tagFilter.toLowerCase() === tag ? '' : tag; setTagFilter(next); updateParam('tag', next); }}
+              >
+                #{tag} ({count})
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       <section className="section !pt-[60px]">

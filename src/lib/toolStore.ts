@@ -1,5 +1,6 @@
 import { Tool } from '../types';
 import { TOOLS as INITIAL_TOOLS } from '../constants';
+import { groupCategories } from './taxonomy';
 
 const STORAGE_CUSTOM_TOOLS_KEY = 'starkive_custom_tools';
 const STORAGE_DELETED_IDS_KEY = 'starkive_deleted_tool_ids';
@@ -79,7 +80,7 @@ export const getAllTools = (): Tool[] => {
     .map(t => (modifiedMap[t.id] ? { ...t, ...modifiedMap[t.id] } : t));
 
   // Combine custom first or keep sorted
-  return [...processedCustom, ...processedInitial];
+  return groupCategories([...processedCustom, ...processedInitial]);
 };
 
 export const getToolById = (id: number): Tool | undefined => {

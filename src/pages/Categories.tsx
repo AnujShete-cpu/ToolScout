@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getAllTools } from '../lib/toolStore';
+import { getCategorySummaries, OTHER_CATEGORY } from '../lib/taxonomy';
 import { Tool } from '../types';
 
 export default function Categories() {
@@ -32,11 +33,11 @@ export default function Categories() {
     if (el && !revealRefs.current.includes(el)) revealRefs.current.push(el);
   };
 
-  const aggregates: Record<string, { cat: string; icon: string; count: number }> = {};
-  tools.forEach(t => {
-    if (!aggregates[t.catLabel]) aggregates[t.catLabel] = { cat: t.cat, icon: t.icon, count: 0 };
-    aggregates[t.catLabel].count++;
-  });
+  const categoryList = getCategorySummaries(tools);
+  // Which smaller categories are grouped into "Other", so people can see what is inside it.
+  const otherIncludes = Array.from(new Set(
+    tools.filter(t => t.cat === OTHER_CATEGORY).map(t => t.baseCatLabel || '')
+  )).filter(Boolean).sort();
 
   return (
     <div className="page active">
@@ -63,16 +64,19 @@ export default function Categories() {
           <Link to="/browse" className="btn-primary self-end">All Tools ({tools.length}) →</Link>
         </div>
         <div className="cat-list reveal" ref={addToReveal}>
-          {Object.keys(aggregates).map((name, idx) => {
-            const agg = aggregates[name];
+          {categoryList.map((cat, idx) => {
             const num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
             return (
-              <Link key={name} to={`/browse?cat=${agg.cat}`} className="cat-row">
+              <Link key={cat.value} to={`/browse?cat=${cat.value}`} className="cat-row">
                 <span className="cat-row-num">{num}</span>
-                <span className="cat-row-icon">{agg.icon}</span>
-                <span className="cat-row-name">{name}</span>
-                <span className="cat-row-desc">Tools tailored for {name}</span>
-                <span className="cat-row-count">{agg.count} tools</span>
+                <span className="cat-row-icon">{cat.icon}</span>
+                <span className="cat-row-name">{cat.label}</span>
+                <span className="cat-row-desc">
+                  {cat.value === OTHER_CATEGORY && otherIncludes.length > 0
+                    ? `Includes ${otherIncludes.join(', ')}`
+                    : cat.desc || `Tools tailored for ${cat.label}`}
+                </span>
+                <span className="cat-row-count">{cat.count} tools</span>
                 <span className="cat-arrow">→</span>
               </Link>
             );
