@@ -46,7 +46,7 @@ export default function HowItWorks() {
             <div className="how-step-num">01</div>
             <div className="how-step-icon">💬</div>
             <div className="how-step-title">Describe the Problem</div>
-            <div className="how-step-desc">Don't search for "notion clone". Search for "I need a place to organize my team's messy docs." Our AI understands intent.</div>
+            <div className="how-step-desc">Don't search for "notion clone". Search for "I need a place to organize my team's messy docs." Starkive matches your words against tool names, descriptions and tags.</div>
           </div>
           <div className="how-step">
             <div className="how-step-num">02</div>

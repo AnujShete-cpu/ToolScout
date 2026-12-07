@@ -109,7 +109,7 @@ export default function Compare() {
   ];
 
   return (
-    <div className="max-w-[1100px] mx-auto px-6 py-12">
+    <div className="max-w-[1100px] mx-auto px-6 pt-28 pb-12">
       <div className="mb-8">
         <div className="sec-label">Compare</div>
         <h1 className="font-syne text-3xl md:text-4xl font-bold uppercase text-white mt-2">Compare AI tools side by side</h1>

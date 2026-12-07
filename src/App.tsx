@@ -13,6 +13,8 @@ import ComingSoon from './pages/ComingSoon';
 import About from './pages/About';
 import ManageTools from './pages/ManageTools';
 import Compare from './pages/Compare';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 import ScrollToTop from './components/ScrollToTop';
 
 export default function App() {
@@ -33,6 +35,8 @@ export default function App() {
             <Route path="/tool/:id" element={<ToolDetail />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/about" element={<About />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             <Route path="/coming-soon" element={<ComingSoon />} />
             <Route path="*" element={<ComingSoon />} />
           </Routes>
