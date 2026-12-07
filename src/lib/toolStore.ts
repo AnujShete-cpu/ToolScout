@@ -106,9 +106,6 @@ export const addTool = (toolData: Omit<Tool, 'id'> & { id?: number }): Tool => {
   const newTool: Tool = {
     ...toolData,
     id: newId,
-    stars: toolData.stars || '★★★★★',
-    rating: toolData.rating || 4.8,
-    ratingCount: toolData.ratingCount || '100+',
     featured: toolData.featured ?? false,
     priceClass: toolData.price.toLowerCase().includes('free') ? 'free' : toolData.price.toLowerCase().includes('freemium') ? 'freemium' : '',
   };
@@ -215,9 +212,6 @@ export const importCatalogJSON = (jsonString: string): { success: boolean; count
           badges: Array.isArray(item.badges) ? item.badges : [{ type: 'new', label: 'New' }],
           price: item.price || 'Freemium',
           priceClass: (item.price || '').toLowerCase().includes('free') ? 'free' : '',
-          rating: item.rating || 4.8,
-          ratingCount: item.ratingCount || '100+',
-          stars: item.stars || '★★★★★',
           featured: Boolean(item.featured),
           url: item.url || '#',
         };
@@ -336,9 +330,6 @@ export const extractToolMetaFromUrl = (inputUrl: string): Partial<Tool> => {
     tags: tags,
     match: `${capitalizedName.toLowerCase()} ${category} ${tags.join(' ')} ${desc.toLowerCase()}`,
     price: price,
-    rating: 4.8,
-    ratingCount: '500+',
-    stars: '★★★★★',
     badges: [{ type: 'new', label: 'New' }],
     featured: false
   };

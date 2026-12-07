@@ -25,7 +25,6 @@ export default function Footer() {
           <div className="footer-col-title">Resources</div>
           <ul className="footer-links">
             <li><Link to="/how-it-works">How It Works</Link></li>
-            <li><Link to="/coming-soon">API & Integrations</Link></li>
           </ul>
         </div>
         <div>
@@ -39,7 +38,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <p>© 2026 Starkive. The Intelligent AI Tools Directory.</p>
         <p>
-          <Link to="/coming-soon">Privacy</Link> · <Link to="/coming-soon">Terms</Link>
+          <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link>
         </p>
       </div>
     </footer>

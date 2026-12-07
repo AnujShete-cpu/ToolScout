@@ -1,6 +1,6 @@
 # Starkive — AI Tools Directory
 
-The intent-first AI tools directory. 200+ curated AI tools, fully static, zero backend.
+The intent-first AI tools directory. 189 curated AI tools, fully static, zero backend.
 
 ## ⚡ Quick Start (Local)
 
@@ -36,16 +36,16 @@ No environment variables needed.
 - **Vite** (build tool)
 - **Tailwind CSS v3**
 - **React Router v6**
-- **localStorage** for bookmarks + reviews (no database needed)
+- **localStorage** for bookmarks (no database needed)
 
 ## 📁 What Was Removed vs Original
 
 | Original | This Version |
 |----------|-------------|
 | Firebase Auth (login wall) | Removed — site is fully open |
-| Firestore database | localStorage for reviews/bookmarks |
+| Firestore database | localStorage for bookmarks |
 | Admin page | Removed |
 | Gemini AI service | Removed |
 | Express server + API routes | Removed |
 
-All 200+ tools, all pages, and 100% of the UI are identical.
+All 189 tools, all pages, and 100% of the UI are identical.

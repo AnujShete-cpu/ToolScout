@@ -6,8 +6,7 @@ import { searchTools } from '../lib/search';
 import { ToolCard } from '../components/ToolCard';
 import { Tool } from '../types';
 import { cn } from '../lib/utils';
-import { Plus, Search, Sparkles } from 'lucide-react';
-import AddToolModal from '../components/AddToolModal';
+import { Search, Sparkles } from 'lucide-react';
 import { isAdminAuthenticated } from '../lib/adminAuth';
 import React from 'react';
 
@@ -19,7 +18,6 @@ export default function Browse() {
   const [catFilter, setCatFilter] = useState(searchParams.get('cat') || 'all');
   const [catsExpanded, setCatsExpanded] = useState(false);
   const [tagFilter, setTagFilter] = useState(searchParams.get('tag') || '');
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isAdmin, setIsAdmin] = useState(isAdminAuthenticated());
 
   const revealRefs = useRef<HTMLElement[]>([]);
@@ -154,28 +152,13 @@ export default function Browse() {
           <div className="py-16 text-center bg-black2 border border-border rounded-2xl p-8 max-w-xl mx-auto">
             <div className="text-4xl mb-3">🔍</div>
             <h3 className="font-syne text-lg font-bold uppercase text-white mb-1">No tools found</h3>
-            <p className="text-white3 text-xs mb-6">
-              Couldn't find any tool matching "{query}". Would you like to add it to the directory?
+            <p className="text-white3 text-xs mb-2">
+              Couldn't find any tool matching "{query}".
             </p>
-            <button
-              onClick={() => setIsAddModalOpen(true)}
-              className="bg-accent text-black font-syne text-xs uppercase font-bold px-5 py-2.5 rounded-xl hover:opacity-90 transition-all inline-flex items-center gap-2 cursor-pointer"
-            >
-              <Plus size={15} /> + Add This Website Now
-            </button>
           </div>
         )}
       </section>
 
-      {/* Add Tool Modal */}
-      <AddToolModal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        onSuccess={() => {
-          setIsAddModalOpen(false);
-          loadTools();
-        }}
-      />
     </div>
   );
 }

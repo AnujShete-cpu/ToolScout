@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Plus, Trash2, Edit3, Download, Upload, RefreshCw, Search, Sparkles, ExternalLink, Check, Lock, LogOut, KeyRound } from 'lucide-react';
+import { Trash2, Edit3, Download, Upload, RefreshCw, Search, Sparkles, ExternalLink, Check, Lock, LogOut, KeyRound } from 'lucide-react';
 import { getAllTools, getStoredCustomTools, deleteTool, updateTool, exportCatalogJSON, importCatalogJSON, resetToDefaults, TOOL_CATEGORIES } from '../lib/toolStore';
 import { Tool } from '../types';
-import AddToolModal from '../components/AddToolModal';
 import { useNavigate } from 'react-router-dom';
 import { isAdminAuthenticated, loginAdmin, logoutAdmin, setAdminPasscode } from '../lib/adminAuth';
 import ToolLogo from '../components/ToolLogo';
@@ -18,7 +17,6 @@ export default function ManageTools() {
   const [tools, setTools] = useState<Tool[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCat, setSelectedCat] = useState('all');
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [editingTool, setEditingTool] = useState<Tool | null>(null);
   const [importStatus, setImportStatus] = useState<string | null>(null);
   const [confirmReset, setConfirmReset] = useState(false);
@@ -48,7 +46,7 @@ export default function ManageTools() {
       setIsAdmin(true);
       setPasscode('');
     } else {
-      setPasscodeError('Incorrect admin passcode. Try "admin".');
+      setPasscodeError('Incorrect admin passcode.');
     }
   };
 
@@ -119,8 +117,6 @@ export default function ManageTools() {
       icon: editingTool.icon,
       desc: editingTool.desc,
       price: editingTool.price,
-      rating: Number(editingTool.rating) || 4.8,
-      ratingCount: editingTool.ratingCount,
       featured: editingTool.featured,
     });
 
@@ -173,9 +169,6 @@ export default function ManageTools() {
             </button>
           </form>
 
-          <div className="mt-6 pt-4 border-t border-border text-[11px] text-white3">
-            Default passcode: <span className="font-mono text-white">admin</span> (can be customized once logged in).
-          </div>
         </div>
       </div>
     );
@@ -208,18 +201,12 @@ export default function ManageTools() {
             Manage <em className="text-accent not-italic">Websites</em> & Tools
           </h1>
           <p className="text-white3 text-sm mt-2 max-w-xl">
-            Add new websites on the fly without touching code. Edit information, auto-fill with AI, or export/import your entire catalog dataset.
+            Edit tool details or export/import the catalog dataset. Changes are saved in this browser only.
           </p>
         </div>
 
         {/* Action Buttons */}
         <div className="flex flex-wrap items-center gap-3">
-          <button
-            onClick={() => setIsAddModalOpen(true)}
-            className="bg-accent text-black font-syne text-xs uppercase font-bold px-5 py-3 rounded-xl hover:opacity-90 transition-all flex items-center gap-2 shadow-lg shadow-accent/10 cursor-pointer"
-          >
-            <Plus size={16} /> + Add New Website / Tool
-          </button>
 
           <button
             onClick={handleExport}
@@ -344,7 +331,6 @@ export default function ManageTools() {
                 <th className="p-4">Tool / Website</th>
                 <th className="p-4">Category</th>
                 <th className="p-4">Pricing</th>
-                <th className="p-4">Rating</th>
                 <th className="p-4">Website Link</th>
                 <th className="p-4 text-right">Actions</th>
               </tr>
@@ -384,10 +370,6 @@ export default function ManageTools() {
                       </td>
                       <td className="p-4">
                         <span className="font-mono text-white">{tool.price}</span>
-                      </td>
-                      <td className="p-4">
-                        <span className="text-[#f0c040]">★ {tool.rating}</span>
-                        <span className="text-white3 text-[11px] ml-1">({tool.ratingCount})</span>
                       </td>
                       <td className="p-4">
                         <a
@@ -581,15 +563,6 @@ export default function ManageTools() {
         </div>
       )}
 
-      {/* Add Tool Modal */}
-      <AddToolModal
-        isOpen={isAddModalOpen}
-        onClose={() => setIsAddModalOpen(false)}
-        onSuccess={() => {
-          setIsAddModalOpen(false);
-          refreshList();
-        }}
-      />
     </div>
   );
 }

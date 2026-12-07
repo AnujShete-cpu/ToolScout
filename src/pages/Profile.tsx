@@ -99,7 +99,7 @@ export default function Profile() {
                     🤖
                   </div>
                   <div>
-                    <h2 className="font-syne text-lg font-bold uppercase tracking-tight text-white">AI Scout</h2>
+                    <h2 className="font-syne text-lg font-bold uppercase tracking-tight text-white">Your Toolkit</h2>
                     <p className="text-white3 text-xs font-mono">Personal Toolkit</p>
                   </div>
                 </div>

@@ -66,7 +66,7 @@ export default function Home() {
       cat: c.value,
     }));
 
-  const totalToolCount = tools.length || 200;
+  const totalToolCount = tools.length;
   const featuredTools = tools.filter(t => t.featured).slice(0, 6);
   const topFeaturedRepos = GITHUB_REPOS.filter(r => r.featured).slice(0, 6);
 
@@ -148,7 +148,7 @@ export default function Home() {
           <div className="hero-stats">
             <div className="hero-stat"><div className="hero-stat-num"><span>{totalToolCount}</span></div><div className="hero-stat-label">Tools Listed</div></div>
             <div className="hero-stat"><div className="hero-stat-num"><span>{GITHUB_REPOS.length}+</span></div><div className="hero-stat-label">GitHub Repos</div></div>
-            <div className="hero-stat"><div className="hero-stat-num"><span>20</span></div><div className="hero-stat-label">Categories</div></div>
+            <div className="hero-stat"><div className="hero-stat-num"><span>{new Set(tools.map(t => t.cat)).size}</span></div><div className="hero-stat-label">Categories</div></div>
             <div className="hero-stat"><div className="hero-stat-num"><span>Free</span></div><div className="hero-stat-label">To Search</div></div>
           </div>
         </div>
@@ -240,11 +240,12 @@ export default function Home() {
         </div>
         <div className="faq-list">
           {[
-            { q: "Is searching for tools really free?", a: "Yes, always. Users search, browse, compare, and bookmark tools at zero cost. We charge founders for premium placement — never users for discovery." },
-            { q: "How is this different from other AI directories?", a: "Most directories are keyword-based — you have to know the tool's name. Starkive uses intent-matching: describe a problem in plain English and we map it to tools by meaning. We also curate — we only list tools we've verified." },
-            { q: "How do I find and keep GitHub repositories?", a: "Visit the GitHub Repos page from the navigation or hero section. You can sort by stars or forks, filter by programming language, and click 'Keep' to save repositories to your personal profile." },
-            { q: "How often is the directory updated?", a: "We add new tools regularly to keep you at the cutting edge of AI." },
-            { q: "Can I submit my own AI tool?", a: "Absolutely! We love discovering new tools. Use the 'List Your Tool' section below to submit your tool for review." }
+            { q: "Is Starkive free to use?", a: "Yes. Browsing, searching, comparing and saving tools costs nothing, and you don't need an account." },
+            { q: "Do you collect my data?", a: "No. Starkive doesn't collect any user data: no accounts, no tracking, no analytics. Your saved tools stay in your own browser and never reach us." },
+            { q: "I don't know the tool's name. How do I find something?", a: "Just describe what you want to do, like \"remove background from a photo\" or \"summarise a PDF\", in the search box. Starkive matches your words against tool names, descriptions and tags. You can also browse by category." },
+            { q: "How do I compare tools?", a: "Open the Compare page, search for up to four tools and see their category, pricing and what they're for side by side. You can copy the link to share your comparison." },
+            { q: "How do I save tools and GitHub repos?", a: "Use the bookmark on a tool, or 'Keep' on a repo, and find everything on your Profile page. Saved items stay in your own browser, so clearing site data or switching device will remove them." },
+            { q: "Can I add my own AI tool?", a: "Yes. Fill in the form at the bottom of this page. Every submission is reviewed by hand before anything is listed, so it may take a little while, and not every tool will be added." }
           ].map((faq, i) => (
             <div key={i} className={cn("faq-item", openFaq === i && "open")}>
               <div className="faq-q" onClick={() => setOpenFaq(openFaq === i ? null : i)}>
@@ -263,7 +264,7 @@ export default function Home() {
           <div className="section-title-block">
             <div className="sec-label">Grow the community</div>
             <h2 className="sec-title">List your<br /><em>AI tool</em></h2>
-            <p className="sec-desc !text-left !self-start mt-4">Help others discover the best AI tools. Submit a tool you love or one you've built. Every submission is reviewed by our team using AI to ensure quality and legitimacy.</p>
+            <p className="sec-desc !text-left !self-start mt-4">Help others discover the best AI tools. Submit a tool you love or one you've built. Every submission is reviewed manually before it is listed.</p>
           </div>
           <div className="self-end">
             <a
