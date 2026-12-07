@@ -14,7 +14,6 @@ import About from './pages/About';
 import ManageTools from './pages/ManageTools';
 import Compare from './pages/Compare';
 import ScrollToTop from './components/ScrollToTop';
-import ScoutAIAssistant from './components/ScoutAIAssistant';
 
 export default function App() {
   return (
@@ -39,7 +38,6 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
-        <ScoutAIAssistant />
       </div>
     </Router>
   );
