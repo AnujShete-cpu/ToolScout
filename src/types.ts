@@ -20,9 +20,6 @@ export interface Tool {
   badges: Badge[];
   price: string;
   priceClass: string;
-  rating: number;
-  ratingCount: string;
-  stars: string;
   featured: boolean;
   url: string;
   /** Optional preview screenshot, e.g. /images/tools/chatgpt.jpg */

@@ -141,9 +141,6 @@ function extractMetadata(url, html = '') {
     tags,
     price,
     priceClass: price.toLowerCase().includes('free') ? 'free' : '',
-    rating: 4.8,
-    ratingCount: '500+',
-    stars: '★★★★★',
     badges: [{ type: 'new', label: 'New' }],
     featured: false,
     match: `${title.toLowerCase()} ${cat} ${tags.join(' ')} ${desc.toLowerCase()}`

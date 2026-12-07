@@ -69,9 +69,6 @@ const newTool = {
   badges: [{ type: 'new', label: 'New' }],
   price: 'Freemium',
   priceClass: 'freemium',
-  rating: 4.8,
-  ratingCount: '100+',
-  stars: '★★★★★',
   featured: false,
   url: cleanUrl
 };
