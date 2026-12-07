@@ -3,15 +3,19 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { Plus, X, ExternalLink, Search, Link2, Check } from 'lucide-react';
 import { getAllTools } from '../lib/toolStore';
 import { searchTools } from '../lib/search';
+import { getCategorySummaries } from '../lib/taxonomy';
 import { Tool } from '../types';
 import ToolLogo from '../components/ToolLogo';
 
 const MAX_TOOLS = 4;
+const COLLAPSED_CATEGORY_COUNT = 6;
 
 export default function Compare() {
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [copied, setCopied] = useState(false);
+  const [catPick, setCatPick] = useState<string | null>(null);
+  const [catsExpanded, setCatsExpanded] = useState(false);
 
   const allTools = useMemo(() => getAllTools(), []);
 
@@ -55,14 +59,14 @@ export default function Compare() {
       .slice(0, 6);
   }, [query, allTools, selected]);
 
-  // Suggest same-category tools once the user has picked one.
-  const suggestions = useMemo(() => {
-    if (!selected.length || query.trim()) return [];
-    const cat = selected[0].cat;
-    return allTools
-      .filter(t => t.cat === cat && !selected.some(s => s.id === t.id))
-      .slice(0, 5);
-  }, [selected, allTools, query]);
+  const categories = useMemo(() => getCategorySummaries(allTools), [allTools]);
+  // Default to the first picked tool's category, otherwise the biggest one.
+  const activeCat = catPick ?? selected[0]?.cat ?? categories[0]?.value ?? '';
+  const catTools = useMemo(() => allTools.filter(t => t.cat === activeCat), [allTools, activeCat]);
+  const visibleCategories = catsExpanded
+    ? categories
+    : categories.filter((c, i) => i < COLLAPSED_CATEGORY_COUNT || c.value === activeCat);
+  const hiddenCount = catsExpanded ? 0 : categories.length - visibleCategories.length;
 
   const copyLink = async () => {
     try {
@@ -153,25 +157,57 @@ export default function Compare() {
         )}
       </div>
 
-      {suggestions.length > 0 && selected.length < MAX_TOOLS && (
-        <div className="flex flex-wrap items-center gap-2 mb-6">
-          <span className="text-[11px] text-white3 uppercase tracking-wider">More in {selected[0].catLabel}:</span>
-          {suggestions.map(t => (
+      {/* Browse by category */}
+      <div className="mb-8">
+        <div className="text-[11px] text-white3 uppercase tracking-wider mb-3">Or pick from a category</div>
+        <div className="tools-filters wrap mb-4">
+          {visibleCategories.map(cat => (
             <button
-              key={t.id}
-              onClick={() => add(t)}
-              className="inline-flex items-center gap-1 bg-black3 border border-border text-white2 hover:text-white hover:border-white2 px-3 py-1.5 rounded-full text-xs cursor-pointer"
+              key={cat.value}
+              className={`tfilter ${activeCat === cat.value ? 'active' : ''}`}
+              onClick={() => setCatPick(cat.value)}
             >
-              <Plus size={12} /> {t.name}
+              {cat.icon} {cat.label} ({cat.count})
             </button>
           ))}
+          {hiddenCount > 0 && (
+            <button className="tfilter !border-dashed" aria-expanded={false} onClick={() => setCatsExpanded(true)}>
+              + {hiddenCount} more ▾
+            </button>
+          )}
+          {catsExpanded && categories.length > COLLAPSED_CATEGORY_COUNT && (
+            <button className="tfilter !border-dashed" aria-expanded={true} onClick={() => setCatsExpanded(false)}>
+              Show less ▴
+            </button>
+          )}
         </div>
-      )}
+        <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 max-h-[300px] overflow-y-auto pr-1">
+          {catTools.map(t => {
+            const isIn = selected.some(s => s.id === t.id);
+            const full = !isIn && selected.length >= MAX_TOOLS;
+            return (
+              <button
+                key={t.id}
+                onClick={() => (isIn ? remove(t.id) : add(t))}
+                disabled={full}
+                className={`flex items-center gap-3 text-left bg-black2 border rounded-xl px-3 py-2.5 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${isIn ? 'border-accent' : 'border-border hover:border-white2'}`}
+              >
+                <ToolLogo url={t.url} name={t.name} fallback={t.icon} size={24} />
+                <span className="min-w-0 flex-1">
+                  <span className="block text-sm text-white truncate">{t.name}</span>
+                  <span className="block text-[11px] text-white3">{t.price}</span>
+                </span>
+                <span className={`text-[11px] ${isIn ? 'text-accent' : 'text-white3'}`}>{isIn ? '✓ Added' : '+ Add'}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {selected.length === 0 ? (
         <div className="bg-black2 border border-border rounded-2xl p-10 text-center">
           <h3 className="font-syne text-lg font-bold uppercase text-white mb-2">Nothing to compare yet</h3>
-          <p className="text-white3 text-sm">Search above and add two or more tools. You can also use “Compare Tool” on any tool page.</p>
+          <p className="text-white3 text-sm">Pick a category above and tap “+ Add” on two or more tools, or search for them by name.</p>
         </div>
       ) : (
         <>

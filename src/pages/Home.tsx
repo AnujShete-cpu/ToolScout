@@ -241,6 +241,7 @@ export default function Home() {
         <div className="faq-list">
           {[
             { q: "Is Starkive free to use?", a: "Yes. Browsing, searching, comparing and saving tools costs nothing, and you don't need an account." },
+            { q: "Do you collect my data?", a: "No. Starkive doesn't collect any user data: no accounts, no tracking, no analytics. Your saved tools stay in your own browser and never reach us." },
             { q: "I don't know the tool's name. How do I find something?", a: "Just describe what you want to do, like \"remove background from a photo\" or \"summarise a PDF\", in the search box. Starkive matches your words against tool names, descriptions and tags. You can also browse by category." },
             { q: "How do I compare tools?", a: "Open the Compare page, search for up to four tools and see their category, pricing and what they're for side by side. You can copy the link to share your comparison." },
             { q: "How do I save tools and GitHub repos?", a: "Use the bookmark on a tool, or 'Keep' on a repo, and find everything on your Profile page. Saved items stay in your own browser, so clearing site data or switching device will remove them." },

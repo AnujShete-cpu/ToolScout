@@ -17,6 +17,10 @@ export default function Terms() {
           <p className="text-white3 text-sm leading-relaxed mb-3">Starkive is a free directory that helps you discover AI tools and open-source projects. By using the site you agree to these terms.</p>
         </div>
         <div>
+          <h2 className="font-syne text-lg font-bold uppercase text-white mb-3">We don't collect your data</h2>
+          <p className="text-white3 text-sm leading-relaxed mb-3">Starkive does not collect, store or sell any user data. There are no accounts and no tracking or analytics. Bookmarks and saved repositories stay in your own browser. See the <Link className="text-accent" to="/privacy">Privacy Policy</Link> for the third-party services the site loads.</p>
+        </div>
+        <div>
           <h2 className="font-syne text-lg font-bold uppercase text-white mb-3">Information is provided as is</h2>
           <p className="text-white3 text-sm leading-relaxed mb-3">We list tools in good faith, but details such as pricing, features and availability change often and may be out of date or wrong. Check the tool's own website before you rely on it or pay for anything. Listings are for discovery and are not endorsements or recommendations.</p>
         </div>
