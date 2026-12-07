@@ -9,6 +9,7 @@ import ToolLogo from '../components/ToolLogo';
 
 const MAX_TOOLS = 4;
 const COLLAPSED_CATEGORY_COUNT = 6;
+const COLLAPSED_TOOL_COUNT = 6;
 
 export default function Compare() {
   const [params, setParams] = useSearchParams();
@@ -16,6 +17,7 @@ export default function Compare() {
   const [copied, setCopied] = useState(false);
   const [catPick, setCatPick] = useState<string | null>(null);
   const [catsExpanded, setCatsExpanded] = useState(false);
+  const [toolsExpanded, setToolsExpanded] = useState(false);
 
   const allTools = useMemo(() => getAllTools(), []);
 
@@ -63,6 +65,7 @@ export default function Compare() {
   // Default to the first picked tool's category, otherwise the biggest one.
   const activeCat = catPick ?? selected[0]?.cat ?? categories[0]?.value ?? '';
   const catTools = useMemo(() => allTools.filter(t => t.cat === activeCat), [allTools, activeCat]);
+  const shownTools = toolsExpanded ? catTools : catTools.slice(0, COLLAPSED_TOOL_COUNT);
   const visibleCategories = catsExpanded
     ? categories
     : categories.filter((c, i) => i < COLLAPSED_CATEGORY_COUNT || c.value === activeCat);
@@ -165,7 +168,7 @@ export default function Compare() {
             <button
               key={cat.value}
               className={`tfilter ${activeCat === cat.value ? 'active' : ''}`}
-              onClick={() => setCatPick(cat.value)}
+              onClick={() => { setCatPick(cat.value); setToolsExpanded(false); }}
             >
               {cat.icon} {cat.label} ({cat.count})
             </button>
@@ -182,7 +185,7 @@ export default function Compare() {
           )}
         </div>
         <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3 max-h-[300px] overflow-y-auto pr-1">
-          {catTools.map(t => {
+          {shownTools.map(t => {
             const isIn = selected.some(s => s.id === t.id);
             const full = !isIn && selected.length >= MAX_TOOLS;
             return (
@@ -202,6 +205,15 @@ export default function Compare() {
             );
           })}
         </div>
+        {catTools.length > COLLAPSED_TOOL_COUNT && (
+          <button
+            onClick={() => setToolsExpanded(v => !v)}
+            aria-expanded={toolsExpanded}
+            className="mt-3 text-xs text-white2 hover:text-white border border-dashed border-border2 rounded-full px-4 py-1.5 cursor-pointer"
+          >
+            {toolsExpanded ? 'Show less ▴' : `View all ${catTools.length} ▾`}
+          </button>
+        )}
       </div>
 
       {selected.length === 0 ? (
