@@ -195,7 +195,7 @@ export default function Home() {
 
       {/* Category Section with cat-scroll kept (No fade animation, solid rendering) */}
       <section className="section !pt-0">
-        <div className="cat-scroll -mx-4 md:-mx-12 mb-10 md:mb-[60px] border-t-0">
+        <div className="cat-scroll -mx-4 min-[769px]:-mx-12 mb-10 min-[769px]:mb-[60px] border-t-0">
           <div className="cat-scroll-inner">
             {[...Array(2)].map((_, i) => (
               <React.Fragment key={i}>
