@@ -45,7 +45,7 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-4 md:gap-10">
-          <div className="relative flex items-center justify-end min-w-[100px]">
+          <div className="relative flex items-center justify-end lg:min-w-[100px]">
             {showSearch && (
               <div className="hidden lg:flex items-center bg-black3 border border-border2 h-[38px] focus-within:border-accent transition-colors">
                 <form onSubmit={handleSearch} className="flex items-center h-full">
