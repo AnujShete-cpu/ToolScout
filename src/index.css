@@ -1827,21 +1827,18 @@
 .hero-headline { overflow-wrap: anywhere; }
 @media (max-width: 768px) {
   .hero { padding-bottom: 32px; }
-  .hero-stats { grid-template-columns: repeat(4, 1fr); }
-  .hero-stat { padding: 12px 10px; }
-  .hero-stat-num { font-size: 22px; }
-  .hero-stat-label { font-size: 8px; letter-spacing: .06em; }
+  .hero-stat { padding: 16px 18px; }
+  .hero-stat-num { font-size: 28px; }
+  .hero-stat-label { font-size: 10px; }
 }
 @media (max-width: 768px) {
   .hero-actions .btn-primary { padding: 14px 16px; font-size: 11px; letter-spacing: .06em; }
   .hero-actions .btn-ghost { font-size: 11px; }
 }
 @media (max-width: 768px) {
-  .hero-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-box input { min-width: 0; }
 }
 @media (max-width: 360px) {
-  .hero-stat-num { font-size: 17px; }
-  .hero-stat { padding: 10px 6px; }
   .search-go { padding-left: 14px; padding-right: 14px; }
 }
