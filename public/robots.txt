@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /manage
+Disallow: /profile
 
 Sitemap: https://starkive-one.vercel.app/sitemap.xml
