@@ -15,12 +15,15 @@ import ManageTools from './pages/ManageTools';
 import Compare from './pages/Compare';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import NotFound from './pages/NotFound';
 import ScrollToTop from './components/ScrollToTop';
+import RouteSeo from './components/RouteSeo';
 
 export default function App() {
   return (
     <Router>
       <ScrollToTop />
+      <RouteSeo />
       <div className="min-h-screen flex flex-col relative">
         <Navbar />
         <main className="flex-grow">
@@ -38,7 +41,7 @@ export default function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/coming-soon" element={<ComingSoon />} />
-            <Route path="*" element={<ComingSoon />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
